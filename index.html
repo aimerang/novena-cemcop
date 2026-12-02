@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novena de Aguinaldos · CEMCOP y SERVICEMCOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e1a2b; --navy2:#12233a; --line:#22344c;
+    --paper:#fbf6ec; --paperline:#e2d8c3; --ink:#2b3038; --inksoft:#6b6250;
+    --gold:#c9a227; --golddeep:#8a6a2a; --blue:#1a5fa8; --cream:#f4efe4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--navy); color:var(--cream);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+  p{margin:0}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .topbar{position:sticky;top:0;z-index:30;background:var(--navy);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+  .brand{min-width:0;flex:1}
+  .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}
+  .brand-title{font-family:'Fraunces',Georgia,serif;font-size:17px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-actions{display:flex;gap:8px}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    background:transparent;color:var(--cream);
+    border:1px solid #3a4f6b;border-radius:2px;
+    padding:8px 14px;font-size:13px;transition:background .15s ease,border-color .15s ease;
+  }
+  .btn-ghost:hover{background:#1b2c42;border-color:#4c6488}
+  .btn-ghost:disabled{opacity:.35;cursor:not-allowed}
+  .btn-ghost[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+
+  .index-panel{border-top:1px solid var(--line);background:var(--navy2)}
+  .index-inner{max-width:760px;margin:0 auto;padding:12px 16px}
+  .index-title{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:8px}
+  .index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:224px;overflow-y:auto}
+  .index-item{
+    display:flex;align-items:center;gap:8px;text-align:left;
+    background:transparent;border:1px solid var(--line);border-radius:2px;
+    padding:7px 8px;font-size:12px;color:#c3cddb;transition:background .15s ease,color .15s ease;
+  }
+  .index-item:hover{background:#1b2c42;color:var(--cream)}
+  .index-item.active{border-color:var(--gold);background:#1b2c42;color:var(--cream)}
+  .index-num{width:18px;flex:0 0 18px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .index-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .stage{max-width:760px;margin:0 auto;padding:16px 12px 0}
+  .paper{
+    position:relative;overflow:hidden;background:var(--paper);
+    border:1px solid #d9cdb4;border-radius:2px;color:var(--ink);
+  }
+  .watermark{position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;opacity:.05;pointer-events:none}
+  .watermark svg{width:280px;height:280px;color:var(--navy2)}
+
+  .paper-head{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-bottom:1px solid var(--paperline);padding:12px;
+  }
+  .logo-box{background:#fff;border:1px solid var(--paperline);border-radius:2px;padding:4px 8px;flex:0 0 auto}
+  .logo-box img{display:block;height:34px;width:auto}
+  .logo-box.small img{height:22px}
+  .paper-head-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+  .paper-head-mid svg{width:96px;height:40px;color:var(--blue)}
+  .head-label{margin-top:4px;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--golddeep);text-align:center}
+
+  .edge{
+    position:absolute;top:80px;bottom:0;width:34px;z-index:10;
+    display:none;align-items:center;justify-content:center;
+    background:transparent;border:0;color:#b9a888;font-size:13px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .edge:hover{background:#f3ecdd;color:var(--blue)}
+  .edge:disabled{opacity:0;cursor:default}
+  .edge-prev{left:0}
+  .edge-next{right:0}
+
+  .page-body{position:relative;padding:28px 20px 34px}
+  @media (min-width:640px){ .page-body{padding:36px 46px 44px} }
+
+  .anim-next{animation:pageNext .34s ease-out both}
+  .anim-prev{animation:pagePrev .34s ease-out both}
+  @keyframes pageNext{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes pagePrev{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+  @media (prefers-reduced-motion:reduce){ .anim-next,.anim-prev{animation:none} }
+
+  .kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--golddeep)}
+  .page-title{margin-top:8px;font-size:26px;line-height:1.15;color:var(--navy2)}
+  @media (min-width:640px){ .page-title{font-size:31px} }
+  .rule{height:1px;width:64px;background:var(--gold);margin-top:16px}
+  .body-text{margin-top:16px;font-size:15px;line-height:1.75;color:var(--ink);text-wrap:pretty}
+  .rubric{margin-top:20px;font-size:13.5px;font-style:italic;color:var(--golddeep)}
+  .resp{
+    margin-top:12px;border-left:2px solid var(--gold);padding-left:12px;
+    font-size:15px;line-height:1.75;color:var(--ink);
+  }
+  .resp-label{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--golddeep);margin-right:6px}
+
+  .cover{text-align:center}
+  .cover h1{margin-top:12px;font-size:38px;line-height:1.05;color:var(--navy2)}
+  @media (min-width:640px){ .cover h1{font-size:50px} }
+  .cover-sub{margin-top:12px;font-family:'Fraunces',Georgia,serif;font-size:20px;color:var(--blue)}
+  .cover-rule{height:1px;width:96px;background:var(--gold);margin:24px auto 0}
+  .cover-logos{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
+  .cover-logos .logo-box{padding:12px 16px}
+  .cover-logos .logo-box img{height:76px}
+  .cover-logos .logo-box.small img{height:44px}
+  .team{margin:32px auto 0;max-width:420px;border-top:1px solid var(--paperline);padding-top:18px}
+  .team p.names{margin-top:8px;font-size:15px;line-height:1.75;color:var(--ink)}
+  .cover-hint{margin-top:22px;font-size:13px;font-style:italic;color:var(--inksoft)}
+
+  .gozo{text-align:center;padding:8px 0}
+  .gozo-rule{height:1px;width:64px;background:var(--gold);margin:16px auto 0}
+  .gozo-text{
+    margin:30px auto 0;max-width:560px;
+    font-family:'Fraunces',Georgia,serif;font-size:23px;line-height:1.45;color:var(--navy2);text-wrap:balance;
+  }
+  @media (min-width:640px){ .gozo-text{font-size:28px} }
+  .reader{margin:36px auto 0;max-width:420px;border-top:1px solid var(--paperline);padding-top:22px}
+  .reader-btn{
+    margin-top:8px;display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid #d9cdb4;border-radius:2px;
+    padding:8px 12px;font-size:14px;color:var(--navy2);
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .reader-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .reader-btn .fa-rotate{font-size:11px;color:var(--golddeep)}
+  .reader-note{margin-top:12px;font-size:12px;color:var(--inksoft)}
+
+  .closing{text-align:center}
+  .closing h2{margin-top:12px;font-size:38px;line-height:1.05;color:var(--navy2)}
+  @media (min-width:640px){ .closing h2{font-size:48px} }
+  .closing-text{margin:16px auto 0;max-width:420px;font-size:15px;line-height:1.75;color:var(--ink);text-wrap:pretty}
+
+  .hint{margin-top:12px;text-align:center;font-size:12px;color:#7e8b9c}
+
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid var(--line)}
+  .progress{height:4px;background:var(--line)}
+  .progress-fill{height:100%;width:0;background:var(--gold);transition:width .3s ease}
+  .bottombar-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+  .counter{min-width:0;text-align:center}
+  .counter-label{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .counter-num{font-size:13px;color:var(--cream);font-variant-numeric:tabular-nums}
+
+  @media (min-width:640px){ .edge{display:flex} }
+  @media (max-width:400px){ .btn-ghost span{display:none} .btn-ghost{padding:8px 11px} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <p class="eyebrow">Cooperativa CEMCOP</p>
+      <p class="brand-title">Novena de Aguinaldos · Días 3 y 4</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="musicBtn" class="btn-ghost" aria-pressed="false" title="Música de fondo">
+        <i class="fa-solid fa-volume-xmark" id="musicIcon"></i><span id="musicLabel">Silencio</span>
+      </button>
+      <button id="indexBtn" class="btn-ghost" aria-expanded="false">
+        <i class="fa-solid fa-list"></i><span>Índice</span>
+      </button>
+    </div>
+  </div>
+  <div class="index-panel" id="indexPanel" hidden>
+    <div class="index-inner">
+      <p class="index-title">Ir a la página</p>
+      <div class="index-grid" id="indexGrid"></div>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <article class="paper" id="paper">
+    <div class="watermark" aria-hidden="true">
+      <svg viewBox="0 0 220 96" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 58 L110 20 L186 58"/><path d="M46 58 L46 84"/><path d="M174 58 L174 84"/>
+        <path d="M20 84 L200 84"/><path d="M84 84 L84 71 L136 71 L136 84"/>
+        <path d="M92 71 L92 63"/><path d="M128 71 L128 63"/>
+        <path d="M60 84 C60 74 66 69 73 69 C80 69 86 74 86 84"/>
+        <path d="M140 84 C140 74 146 69 153 69 C160 69 166 74 166 84"/>
+        <circle cx="110" cy="65" r="4" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
+    <header class="paper-head">
+      <div class="logo-box"><img src="https://cdn.abacus.ai/images/77f3801d-4cd0-48c8-a585-0cd509c200a6.png" alt="Cooperativa CEMCOP"></div>
+      <div class="paper-head-mid">
+        <svg viewBox="0 0 220 96" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M34 58 L110 20 L186 58"/><path d="M46 58 L46 84"/><path d="M174 58 L174 84"/>
+          <path d="M20 84 L200 84"/><path d="M84 84 L84 71 L136 71 L136 84"/>
+          <path d="M92 71 L92 63"/><path d="M128 71 L128 63"/>
+          <path d="M60 84 C60 74 66 69 73 69 C80 69 86 74 86 84"/>
+          <path d="M140 84 C140 74 146 69 153 69 C160 69 166 74 166 84"/>
+          <circle cx="110" cy="65" r="4" fill="currentColor" stroke="none"/>
+          <path d="M110 4 L110 14"/><path d="M105 9 L115 9"/><path d="M106.5 5.5 L113.5 12.5"/><path d="M113.5 5.5 L106.5 12.5"/>
+        </svg>
+        <span class="head-label" id="headLabel">Novena de Aguinaldos</span>
+      </div>
+      <div class="logo-box small"><img src="https://cdn.abacus.ai/images/9f098e67-8fbb-4e2c-8e17-7b7f937c4015.png" alt="SERVICEMCOP"></div>
+    </header>
+
+    <button class="edge edge-prev" id="edgePrev" aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="edge edge-next" id="edgeNext" aria-label="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <div class="page-body" id="pageBody"></div>
+  </article>
+
+  <p class="hint">Flechas del teclado o deslizar el dedo también pasan la hoja.</p>
+</main>
+
+<footer class="bottombar">
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="bottombar-inner">
+    <button id="prevBtn" class="btn-ghost"><i class="fa-solid fa-chevron-left"></i><span>Anterior</span></button>
+    <div class="counter">
+      <p class="counter-label" id="pageLabel">Portada</p>
+      <p class="counter-num" id="pageCount">1 de 22</p>
+    </div>
+    <button id="nextBtn" class="btn-ghost"><span>Siguiente</span><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var EQUIPO = ["Nathalia Realpe", "Lizeth Figueroa", "Andrea Rivera", "Andres David Orbes", "Aimer Guerrero"];
+
+  var GLORIA = [
+    { t: "verse", lines: ["Gloria al Padre, Gloria al Hijo y Gloria al espíritu santo."] },
+    { t: "resp", x: "Como era un principio, ahora y siempre por los siglos de los siglos. Amén." }
+  ];
+  var AVEMARIA = [
+    { t: "verse", lines: ["Dios te salve, María,", "llena eres de gracia,", "el Señor es contigo.", "Bendita tú eres entre todas las mujeres,", "y bendito es el fruto de tu vientre, Jesús."] },
+    { t: "resp", x: "Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén." }
+  ];
+  var PADRENUESTRO = [
+    { t: "verse", lines: ["Padre nuestro, que estás en el cielo,", "santificado sea tu Nombre;", "venga a nosotros tu reino;", "hágase tu voluntad en la tierra como en el cielo."] },
+    { t: "resp", x: "Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén." }
+  ];
+
+  var GOZOS = [
+    "Dulce Jesús mío mi Niño adorado, ¡Ven a nuestras almas! ¡Ven no tardes tanto!",
+    "¡Oh Sapiencia suma del Dios soberano, que a infantil alcance te rebajas sacro! ¡Oh Divino Niño, ven para enseñarnos la prudencia que hace verdaderos sabios!",
+    "¡Oh Adonai potente que a Moisés hablando, de Israel al pueblo diste los mandatos! ¡Ah! ven prontamente para rescatarnos, y que un Niño débil muestre fuerte brazo!",
+    "¡Oh raíz sagrada de Jesé, que en lo alto presentas al orbe tu fragante nardo! ¡Dulcísimo Niño que has sido llamado lirio de los valles, bella flor del campo!",
+    "¡Llave de David que abre al desterrado las cerradas puertas de regio palacio! ¡Sácanos, oh Niño con tu blanca mano, de la cárcel triste que labró el pecado!",
+    "¡Oh lumbre de Oriente, sol de eternos rayos, que entre las tinieblas tu esplendor veamos! ¡Niño tan precioso, dicha del cristiano, luzca la sonrisa de tus dulces labios!",
+    "¡Espejo sin mancha, Santo de los santos, sin igual imagen del Dios Soberano! ¡Borra nuestras culpas, salva al desterrado y, en forma de Niño, da al mísero amparo!",
+    "¡Rey de las naciones, Emmanuel preclaro, de Israel anhelo, Pastor del rebaño! ¡Niño que apacientas con suave cayado ya la oveja arisca, ya el cordero manso!",
+    "¡Ábranse los cielos y llueva de lo alto bienhechor rocío, como riego santo! ¡Ven hermoso Niño, ven Dios humanado! ¡Luce hermosa estrella, brota, flor del campo!",
+    "¡Ven, que ya María previene sus brazos, do su Niño vean, en tiempo cercano! ¡Ven, que ya José, con anhelo sacro, se dispone a hacerse de tu amor sagrario!",
+    "¡Del débil auxilio, del doliente amparo, consuelo del triste, luz del desterrado! ¡Vida de mi vida, mi Dueño adorado, mi constante amigo, mi divino hermano!",
+    "¡Véante mis ojos de Tí enamorados! ¡Bese ya tus plantas! ¡Bese ya tus manos! ¡Prosternado en tierra, te tiendo los brazos, y aún más que mis frases te dice mi llanto!",
+    "¡Ven, Salvador nuestro, por quien suspiramos, ven a nuestras almas, ven no tardes tanto!"
+  ];
+
+  var PAGES = [
+    { id: "portada", kind: "cover", label: "Portada" },
+    {
+      id: "oracion-dia", kind: "prayer", label: "Oración de cada día",
+      eyebrow: "Para todos los días", title: "Oración para todos los días",
+      blocks: [
+        { t: "p", x: "Benignísimo Dios de infinita caridad, que tanto amasteis a los hombres, que les disteis en vuestro Hijo la mejor prenda de vuestro amor, para que hecho hombre en las entrañas de una Virgen, naciese en un pesebre para nuestra salud y remedio; yo, en nombre de todos los mortales, os doy infinitas gracias por tan soberano beneficio. En retorno de él os ofrezco la pobreza, humildad y demás virtudes de vuestro Hijo humanado, suplicándoos por sus divinos méritos, por las incomodidades con que nació y por las tiernas lágrimas que derramó en el pesebre, dispongáis nuestros corazones con humildad profunda, con amor encendido, con tal desprecio de todo lo terreno, que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén." },
+        { t: "rubric", x: "(Se reza tres veces el Gloria al Padre)" }
+      ].concat(GLORIA)
+    },
+    {
+      id: "dia-tercero", kind: "prayer", label: "Día tercero",
+      eyebrow: "Día tercero", title: "Consideración",
+      blocks: [
+        { t: "p", x: "Así había comenzado su vida encarnada el Niño Jesús. Consideremos el alma gloriosa y el santo cuerpo que había tomado, adorándolos profundamente." },
+        { t: "p", x: "Admirando en primer lugar el alma de ese divino Niño, consideremos en ella la plenitud de su gracia santificadora, la de su ciencia beatífica y por la cual, desde el primer momento de su vida vio la divina Esencia más claramente que todos los ángeles y leyó lo pasado y lo porvenir con todos sus arcanos conocimientos. No supo nunca por adquisición voluntaria nada que no supiese por infusión desde el primer momento de su ser; pero Él adoptó todas las enfermedades de nuestra naturaleza a que dignamente podía someterse aún cuando no fuesen necesarias para la grande obra que debía cumplir." },
+        { t: "p", x: "Pidámosle que sus divinas facultades suplan la debilidad de las nuestras y les dé nueva energía; que su memoria nos enseñe a recordar sus beneficios; su entendimiento a pensar en Él, a no hacer sino su voluntad, lo que Él quiere y en servicio suyo." },
+        { t: "p", x: "Del alma del Niño Jesús pasemos ahora a su cuerpo, que era un mundo de maravillas, una obra maestra de la mano de Dios. No era, como el nuestro, una traba para el alma, era, por el contrario, un nuevo elemento de santidad. Quiso que fuese pequeño y débil como el de todos los niños y sujeto a todas las incomodidades de la infancia, para asemejarse más a nosotros y participar en nuestras humillaciones." },
+        { t: "p", x: "El Espíritu Santo formó ese cuerpecito con tal delicadeza y tal capacidad de sentir, que pudiese sufrir hasta el exceso para cumplir la grande obra de nuestra Redención. La belleza de ese cuerpo del Divino Niño fue superior a cuanto se ha imaginado jamás; y la divina sangre que por sus venas empezó a circular desde el momento de su Encarnación, es la que lava todas las manchas del mundo culpable." },
+        { t: "p", x: "Pidámosle que lave las nuestras en el sacramento de la penitencia, para que el día de su dichosa Navidad nos encuentre purificados, perdonados y dispuestos a recibirle con amor y provecho espiritual." }
+      ]
+    },
+    {
+      id: "dia-cuarto", kind: "prayer", label: "Día cuarto",
+      eyebrow: "Día cuarto", title: "Consideración",
+      blocks: [
+        { t: "p", x: "Desde el seno de su Madre comenzó el Niño Jesús a poner en práctica su eterna sumisión a Dios, que continuó sin la menor interrupción durante toda su vida. Adoraba a su Eterno Padre, le amaba, se sometía a su voluntad; aceptaba con resignación el estado en que se hallaba, conociendo toda su debilidad, toda su humillación, todas sus incomodidades." },
+        { t: "p", x: "¿Quién de nosotros quisiera retroceder a un estado semejante con el pleno goce de la razón y de la reflexión? ¿Quién pudiera sostener a sabiendas un martirio tan prolongado, tan penoso de todas maneras?" },
+        { t: "p", x: "Por ahí entró el Divino Niño en su dolorosa y humillante carrera; así empezó a anonadarse delante de su Padre; a enseñarnos lo que Dios merece por parte de su criatura; a expiar nuestro orgullo, origen de todos nuestros pecados y hacernos sentir toda la criminalidad y el desorden de este orgullo." },
+        { t: "p", x: "¿Deseamos hacer una verdadera oración? Empecemos por formarnos de ella una exacta idea, contemplando al Niño en el seno de su Madre. El Divino Niño ora del modo más excelente. No habla, no medita, ni se deshace en tiernos afectos. Su mismo estado, aceptado con la intención de honrar a Dios en su oración: y en ese estado expresa altamente todo lo que Dios merece, y de qué modo quiere ser adorado por nosotros." },
+        { t: "p", x: "Unámonos a las adoraciones del Niño Dios en el seno de María; unámonos a su profundo abatimiento, y sea éste el primer efecto de nuestro sacrificio a Dios, no para ser algo como lo pretende continuamente nuestra vanidad, sino para ser nada, para quedar eternamente consumidos y anonadados, para renunciar a la estimación de nosotros mismos, a todo cuidado de nuestra grandeza, aunque sea espiritual; a todo movimiento de vanagloria. Desaparezcamos a nuestros propios ojos, y que Dios sólo sea todo para nosotros." }
+      ]
+    },
+    {
+      id: "virgen", kind: "prayer", label: "Oración a la Virgen",
+      eyebrow: "Para todos los días", title: "Oración a la Santísima Virgen",
+      blocks: [
+        { t: "p", x: "Soberana María, que por vuestras grandes virtudes y especialmente por vuestra humildad, merecisteis que todo un Dios os escogiese por madre suya: os suplico que Vos misma preparéis y dispongáis mi alma y la de todos los que en este tiempo hiciesen esta novena, para el nacimiento espiritual de vuestro adorado Hijo. ¡Oh dulcísima Madre! Comunicadme algo del profundo recogimiento y divina ternura con que le aguardasteis Vos, para que nos hagáis menos indignos de verle, amarle y adorarle por toda la eternidad. Amén." },
+        { t: "rubric", x: "(Se reza nueve veces el Avemaría)" }
+      ].concat(AVEMARIA)
+    },
+    {
+      id: "jose", kind: "prayer", label: "Oración a San José",
+      eyebrow: "Para todos los días", title: "Oración a San José",
+      blocks: [
+        { t: "p", x: "¡Oh Santísimo José esposo de María y padre adoptivo de Jesús! Infinitas gracias doy a Dios porque os escogió para tan altos ministerios y os adornó con todos los dones proporcionados a tan excelente grandeza. Os ruego, por el amor que tuvisteis al Divino Niño, me abraséis en fervorosos deseos de verle y recibirle sacramentalmente, mientras en su divina Esencia le veo y le gozo en el cielo. Amén." },
+        { t: "rubric", x: "(Se reza el Padrenuestro, el Avemaría y Gloria)" }
+      ].concat(PADRENUESTRO, AVEMARIA, GLORIA)
+    },
+    {
+      id: "nino-jesus", kind: "prayer", label: "Oración al Niño Jesús",
+      eyebrow: "Para todos los días", title: "Oración al Niño Jesús",
+      blocks: [
+        { t: "p", x: "Acordáos ¡oh dulcísimo Niño Jesús!, que dijisteis a la venerable Margarita del Santísimo Sacramento, y en persona suya a todos vuestros devotos estas palabras tan consoladoras para nuestra pobre humanidad agobiada y doliente: “Todo lo que quieras pedir, pídelo por los méritos de mi infancia y nada te será negado”. Llenos de confianza en Vos, oh Jesús, que sois la misma verdad, venimos a exponeros toda nuestra miseria. Ayudadnos a llevar una vida santa, para conseguir una eternidad bienaventurada. Concedednos por los méritos de vuestra encarnación y de vuestra infancia, la gracia de la cual necesitamos tanto. Nos entregamos a Vos, ¡oh Niño omnipotente! seguros de que no quedará frustrada nuestra esperanza y de que en virtud de vuestra divina promesa, acogeréis y despacharéis favorablemente nuestra súplica. Amén." }
+      ]
+    },
+    {
+      id: "gozos-intro", kind: "intro", label: "Los gozos",
+      eyebrow: "Aspiraciones para la llegada del Niño Dios", title: "Los Gozos",
+      blocks: [
+        { t: "p", x: "Trece estrofas para repartir entre los compañeros. Cada gozo va en su propia página: quien lo tenga asignado lo lee en voz alta y todos responden el estribillo." },
+        { t: "p", x: "Estribillo: Dulce Jesús mío mi Niño adorado, ¡Ven a nuestras almas! ¡Ven no tardes tanto!" }
+      ]
+    },
+    { id: "cierre", kind: "closing", label: "Cierre" }
+  ];
+
+  GOZOS.forEach(function (texto, idx) {
+    PAGES.splice(8 + idx, 0, { id: "gozo-" + (idx + 1), kind: "gozo", label: "Gozo " + (idx + 1), n: idx + 1, text: texto });
+  });
+
+  var i = 0;
+  var dir = 1;
+  var readers = {};
+  var total = PAGES.length;
+
+  var pageBody = document.getElementById("pageBody");
+  var headLabel = document.getElementById("headLabel");
+  var pageLabel = document.getElementById("pageLabel");
+  var pageCount = document.getElementById("pageCount");
+  var progressFill = document.getElementById("progressFill");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var edgePrev = document.getElementById("edgePrev");
+  var edgeNext = document.getElementById("edgeNext");
+  var indexPanel = document.getElementById("indexPanel");
+  var indexGrid = document.getElementById("indexGrid");
+  var indexBtn = document.getElementById("indexBtn");
+
+  function renderBlocks(blocks) {
+    return blocks.map(function (b) {
+      if (b.t === "p") return '<p class="body-text">' + b.x + "<​/p>";
+      if (b.t === "rubric") return '<p class="rubric">' + b.x + "<​/p>";
+      if (b.t === "verse") return '<p class="body-text">' + b.lines.join("<​br>") + "<​/p>";
+      if (b.t === "resp") return '<p class="resp"><span class="resp-label">Responden:</span>' + b.x + "<​/p>";
+      return "";
+    }).join("");
+  }
+
+  function readerFor(n) {
+    var idx = readers[n] !== undefined ? readers[n] : (n - 1) % EQUIPO.length;
+    return EQUIPO[idx];
+  }
+
+  function renderPage(p) {
+    if (p.kind === "cover") {
+      return '<div class="cover">' +
+        '<p class="kicker">Cooperativa CEMCOP · SERVICEMCOP</p>' +
+        '<h1>Novena de Aguinaldos</h1>' +
+        '<p class="cover-sub">Días tercero y cuarto</p>' +
+        '<div class="cover-rule"></div>' +
+        '<div class="cover-logos">' +
+          '<div class="logo-box"><img src="https://cdn.abacus.ai/images/77f3801d-4cd0-48c8-a585-0cd509c200a6.png" alt="Cooperativa CEMCOP"></div>' +
+          '<div class="logo-box small"><img src="https://cdn.abacus.ai/images/9f098e67-8fbb-4e2c-8e17-7b7f937c4015.png" alt="SERVICEMCOP"></div>' +
+        '</div>' +
+        '<div class="team"><p class="kicker">Integrantes de esta novena</p><p class="names">' + EQUIPO.join(" · ") + "</p></div>" +
+        '<p class="cover-hint">Usa el botón Siguiente, las flechas del teclado o desliza para pasar la hoja.</p>' +
+      "<​/div>";
+    }
+    if (p.kind === "prayer" || p.kind === "intro") {
+      return '<div><p class="kicker">' + p.eyebrow + "<​/p>" +
+        '<h2 class="page-title">' + p.title + "<​/h2>" +
+        '<div class="rule"></div>' + renderBlocks(p.blocks) + "<​/div>";
+    }
+    if (p.kind === "gozo") {
+      return '<div class="gozo"><p class="kicker">Gozo ' + p.n + " de 13</p>" +
+        '<div class="gozo-rule"></div>' +
+        '<p class="gozo-text">' + p.text + "<​/p>" +
+        '<div class="reader"><p class="kicker">Lector asignado</p>' +
+          '<button class="reader-btn" id="readerBtn" title="Cambiar lector"><i class="fa-solid fa-user"></i><span id="readerName">' + readerFor(p.n) + '</span><i class="fa-solid fa-rotate"></i></button>' +
+          '<p class="reader-note">Todos responden: ¡Ven a nuestras almas, ven no tardes tanto!</p>' +
+        "</div></div>";
+    }
+    if (p.kind === "closing") {
+      return '<div class="closing"><p class="kicker">Días tercero y cuarto</p>' +
+        "<h2>Feliz Navidad</h2>" +
+        '<p class="closing-text">Que el Niño que nace en el pesebre encuentre en cada hogar de nuestra cooperativa una cuna dispuesta, y que esta novena nos deje el corazón liviano y la puerta abierta.</p>' +
+        '<div class="cover-rule"></div>' +
+        '<div class="cover-logos">' +
+          '<div class="logo-box"><img src="https://cdn.abacus.ai/images/77f3801d-4cd0-48c8-a585-0cd509c200a6.png" alt="Cooperativa CEMCOP"></div>' +
+          '<div class="logo-box small"><img src="https://cdn.abacus.ai/images/9f098e67-8fbb-4e2c-8e17-7b7f937c4015.png" alt="SERVICEMCOP"></div>' +
+        '</div>' +
+        '<div class="team"><p class="kicker">Integrantes de esta novena</p><p class="names">' + EQUIPO.join(" · ") + "</p></div>" +
+      "<​/div>";
+    }
+    return "";
+  }
+
+  function render() {
+    var p = PAGES[i];
+    pageBody.innerHTML = renderPage(p);
+    pageBody.classList.remove("anim-next", "anim-prev");
+    void pageBody.offsetWidth;
+    pageBody.classList.add(dir > 0 ? "anim-next" : "anim-prev");
+
+    headLabel.textContent = p.kind === "gozo" ? "Gozo " + p.n + " de 13" : "Novena de Aguinaldos";
+    pageLabel.textContent = p.label;
+    pageCount.textContent = (i + 1) + " de " + total;
+    progressFill.style.width = Math.round(((i + 1) / total) * 100) + "%";
+
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === total - 1;
+    edgePrev.disabled = i === 0;
+    edgeNext.disabled = i === total - 1;
+
+    Array.prototype.forEach.call(indexGrid.children, function (el, n) {
+      el.classList.toggle("active", n === i);
+    });
+
+    var rb = document.getElementById("readerBtn");
+    if (rb) {
+      rb.addEventListener("click", function () {
+        var n = p.n;
+        var cur = readers[n] !== undefined ? readers[n] : (n - 1) % EQUIPO.length;
+        readers[n] = (cur + 1) % EQUIPO.length;
+        document.getElementById("readerName").textContent = readerFor(n);
+      });
+    }
+  }
+
+  function go(delta) {
+    var next = Math.min(total - 1, Math.max(0, i + delta));
+    if (next === i) return;
+    dir = delta > 0 ? 1 : -1;
+    i = next;
+    indexPanel.hidden = true;
+    indexBtn.setAttribute("aria-expanded", "false");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function jump(n) {
+    if (n === i) { indexPanel.hidden = true; indexBtn.setAttribute("aria-expanded", "false"); return; }
+    dir = n > i ? 1 : -1;
+    i = n;
+    indexPanel.hidden = true;
+    indexBtn.setAttribute("aria-expanded", "false");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  PAGES.forEach(function (p, n) {
+    var b = document.createElement("button");
+    b.className = "index-item";
+    b.innerHTML = '<span class="index-num">' + (n + 1) + '</span><span class="index-name">' + p.label + "<​/span>";
+    b.addEventListener("click", function () { jump(n); });
+    indexGrid.appendChild(b);
+  });
+
+  prevBtn.addEventListener("click", function () { go(-1); });
+  nextBtn.addEventListener("click", function () { go(1); });
+  edgePrev.addEventListener("click", function () { go(-1); });
+  edgeNext.addEventListener("click", function () { go(1); });
+
+  indexBtn.addEventListener("click", function () {
+    var open = indexPanel.hidden;
+    indexPanel.hidden = !open;
+    indexBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(1);
+    else if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "Escape") { indexPanel.hidden = true; indexBtn.setAttribute("aria-expanded", "false"); }
+  });
+
+  var touchX = null;
+  var paper = document.getElementById("paper");
+  paper.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  paper.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, { passive: true });
+
+  var SEMI = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
+  var MELODY = [
+    ["C5", 1], ["C5", 0.5], ["D5", 0.5], ["C5", 1], ["A4", 1],
+    ["F4", 1], ["A4", 0.5], ["A4", 0.5], ["A#4", 1], ["A4", 1], ["G4", 1],
+    ["F4", 1], ["G4", 0.5], ["A4", 0.5], ["C5", 1], ["A4", 1], ["G4", 1],
+    ["F4", 3],
+    ["C5", 1], ["D5", 1], ["F5", 1], ["E5", 1], ["D5", 1], ["C5", 1],
+    ["D5", 1], ["C5", 1], ["A4", 1], ["G4", 3],
+    ["A4", 1], ["A#4", 1], ["A4", 1], ["G4", 1], ["F4", 1], ["G4", 1],
+    ["A4", 2], ["G4", 1], ["F4", 1], ["E4", 1], ["G4", 1],
+    ["F4", 4]
+  ];
+  var audioCtx = null;
+  var audioTimer = null;
+  var musicOn = false;
+  var musicBtn = document.getElementById("musicBtn");
+  var musicIcon = document.getElementById("musicIcon");
+  var musicLabel = document.getElementById("musicLabel");
+
+  function freq(note) {
+    var m = note.match(/^([A-G]#?)(\d)$/);
+    if (!m) return 440;
+    var semi = SEMI[m[1]] + (parseInt(m[2], 10) + 1) * 12;
+    return 440 * Math.pow(2, (semi - 69) / 12);
+  }
+
+  function scheduleLoop(ctx, startAt) {
+    var beat = 60 / 84;
+    var t = startAt;
+    MELODY.forEach(function (item) {
+      var dur = item[1] * beat;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq(item[0]);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.07, t + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.92);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+      t += dur;
+    });
+    return t - startAt;
+  }
+
+  function stopMusic() {
+    if (audioTimer) clearTimeout(audioTimer);
+    audioTimer = null;
+    if (audioCtx) { try { audioCtx.close(); } catch (err) {} audioCtx = null; }
+    musicOn = false;
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicIcon.className = "fa-solid fa-volume-xmark";
+    musicLabel.textContent = "Silencio";
+  }
+
+  function startMusic() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    audioCtx = new Ctx();
+    var run = function () {
+      if (!audioCtx) return;
+      var dur = scheduleLoop(audioCtx, audioCtx.currentTime + 0.12);
+      audioTimer = setTimeout(run, Math.max(500, (dur - 0.12) * 1000));
+    };
+    run();
+    musicOn = true;
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicIcon.className = "fa-solid fa-volume-high";
+    musicLabel.textContent = "Música";
+  }
+
+  musicBtn.addEventListener("click", function () { if (musicOn) stopMusic(); else startMusic(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
