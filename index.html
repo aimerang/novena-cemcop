@@ -234,7 +234,22 @@ var LOGO_SERVICEMCOP = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEBLAEsAAD/2wBDA
 /* ── EQUIPO ── */
 var EQUIPO = ["Nathalia Realpe","Lizeth Figueroa","Andrea Rivera","Andres David Orbes","Aimer Guerrero"];
 
-/* ── LECTORES ROTATIVOS por gozo ── */
+/* ── LECTORES ASIGNADOS a los 13 gozos ── */
+var LECTORES_GOZOS = [
+  "Carlos Gomez",
+  "Andrés Mauricio",
+  "Katherine Torres",
+  "Aldemar Guapacha",
+  "José Jair",
+  "Yina Solarte",
+  "Diego Estiwar",
+  "Leandro Varela",
+  "Carlos Alvarado",
+  "Lina Parra",
+  "Jairo Suarez",
+  "Sebastian Mazuera",
+  "Valentina Hoyos"
+];
 var readers = {};
 
 /* ── DATOS: PÁGINAS ── */
@@ -372,8 +387,8 @@ function renderBlocks(blocks, parent) {
 }
 
 function readerFor(n) {
-  var idx = readers[n] !== undefined ? readers[n] : (n - 1) % EQUIPO.length;
-  return EQUIPO[idx];
+  var idx = readers[n] !== undefined ? readers[n] : (n - 1) % LECTORES_GOZOS.length;
+  return LECTORES_GOZOS[idx];
 }
 
 function renderPage(p) {
@@ -451,8 +466,8 @@ function render() {
   if (rb) {
     rb.addEventListener("click", function() {
       var n = p.n;
-      var cur = readers[n] !== undefined ? readers[n] : (n - 1) % EQUIPO.length;
-      readers[n] = (cur + 1) % EQUIPO.length;
+      var cur = readers[n] !== undefined ? readers[n] : (n - 1) % LECTORES_GOZOS.length;
+      readers[n] = (cur + 1) % LECTORES_GOZOS.length;
       document.getElementById("readerName").textContent = readerFor(n);
     });
   }
